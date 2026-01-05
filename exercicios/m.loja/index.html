@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ModaMen — Loja Masculina</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f9f9f9;
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    /* Logo */
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #00b894;
+    }
+
+    /* Links */
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00b894;
+    }
+
+    /* Ícones */
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Botão hambúrguer (mobile) */
+    .menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        display: none;
+        padding: 20px 0;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Moda<span>Men</span></div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="novidades.html">Novidades</a></li>
+      <li><a href="roupas.html">Roupas</a></li>
+      <li><a href="calcados.html">Calçados</a></li>
+      <li><a href="acessorios.html">Acessórios</a></li>
+      <li><a href="promocoes.html">Promoções</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+
+    <div class="icons">
+      <i class="fa fa-search"></i>
+      <i class="fa fa-shopping-cart"></i>
+      <i class="fa fa-user"></i>
+      <i class="menu-btn fa fa-bars" id="menuBtn"></i>
+    </div>
+  </nav>
+
+  <!-- Font Awesome Icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <!-- Script para abrir/fechar menu mobile -->
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+
+  <!-- Simulação de conteúdo -->
+  <section style="margin-top: 90px; padding: 40px; text-align:center;">
+    <h1>Bem-vindo à ModaMen</h1>
+    <p>Descubra o melhor da moda masculina.</p>
+  </section>
+
+  <!--banner-->
+  <!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banner da Loja</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+  }
+
+  /* Área do banner */
+  .banner-container {
+    position: relative;
+    width: 80%; /* Ocupa apenas parte da página */
+    height: 300px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  /* Cada slide */
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Slide ativo */
+  .active {
+    opacity: 1;
+  }
+
+  /* Botões para avançar ou voltar manualmente */
+  .controls {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+  }
+
+  .controls button {
+    background: rgba(0,0,0,0.4);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 18px;
+  }
+
+  .controls button:hover {
+    background: rgba(0,0,0,0.7);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Área do banner -->
+<div class="banner-container">
+  <div class="slide active">
+    <img src="Gemini_Generated_Image_s56t9fs56t9fs56t.xcf" alt="Banner 1">
+  </div>
+  <div class="slide">
+    <img src="https://picsum.photos/id/1015/1000/400" alt="Banner 2">
+  </div>
+  <div class="slide">
+    <img src="https://picsum.photos/id/1019/1000/400" alt="Banner 3">
+  </div>
+  <div class="slide">
+    <img src="https://picsum.photos/id/1020/1000/400" alt="Banner 4">
+  </div>
+
+  <!-- Botões -->
+  <div class="controls">
+    <button id="prev">❮</button>
+    <button id="next">❯</button>
+  </div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+    });
+  }
+
+  // Avança automaticamente a cada 5 segundos
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }, 5000);
+
+  // Botões de navegação
+  document.getElementById("next").addEventListener("click", () => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  });
+
+  document.getElementById("prev").addEventListener("click", () => {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  });
+</script>
+
+</script>
+
+</body>
+</html>
+
+    
+
+
+</body>
+</html>
+
+</body>
+</html>
+
+
+</body>
+</html>

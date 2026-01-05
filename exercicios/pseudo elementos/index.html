@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pseudo elementos</title>
+    <style>
+        a{
+            background-color: red;
+            color:white
+        }
+a:hover{
+    background-color: darkred;
+    color: white;
+}
+a:active{
+    background-color: aqua;
+    color:red
+}
+a:visited{
+    background-color: green;
+    color:black;
+}
+a::after{
+    content:"";
+}
+a::before{
+    content: "";
+}
+    </style>
+</head>
+<body>
+<h1>pseudo elemntos</h1>   
+<p>saiba onde possa encontrar o curso em video</p> 
+<ul>
+    <li><a href="">acesse o nosso youtube</a></li>
+    <li><a href="">acesse o nosso instagram</a></li>
+    <li><a href="">acesse o nosso site oficial</a></li>
+</ul>
+</body>
+</html>

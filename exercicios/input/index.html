@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <header>
+    <h1>loja online</h1>
+    <div class="search-cart">
+    <input type="text" id="search" placeholder="buscar">
+    <span class="cart">carinho(0)</span>
+    </div>
+  </header>  
+  <button class="btn-add" onclick="addproduct()">adicionar produto</button>
+  <div class="products" id="product-list">
+    <div class="product">
+        <img src="tenis vermelho.jpg" alt="tenis vermelho">
+        <h3>tenis vermelho</h3>
+        <p>R$299.90</p>
+    </div>
+    <div class="product">
+<img src="mochila.jpg" alt="mochila">
+<h3>mochila</h3>
+<p>199.90</p>
+    </div>
+    <div class="product">
+<img src="tenis branco.jpg" alt="tenis branco">
+<h3>tenis branco</h3>
+<p>R$329.90</p>
+    </div>
+    <div class="product">
+        <img src="" alt="smartphone">
+        <h3>smartphone</h3>
+        <p>R$1099.90</p>
+
+    </div>
+  </div>
+  <script>
+    function addproduct(){const productList=document.getElementById(product-list);
+        const newProduct=document.createElement("div");
+newProduct.classList.add("product");
+
+
+    }
+  </script>
+</body>
+</html>
+    

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>site</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MB Express Vodacom</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; }
+    header { background:#e60000; color:#fff; padding:20px; text-align:center; }
+    main { padding:20px; }
+    .card { background:#fff; padding:20px; margin-bottom:15px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    button { background:#e60000; color:#fff; border:none; padding:12px; border-radius:6px; width:100%; font-size:16px; cursor:pointer; }
+    footer { text-align:center; padding:15px; font-size:14px; color:#555; }
+    input, select { width:100%; padding:10px; margin-top:8px; margin-bottom:12px; }
+    .junior{
+        margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MB Express Vodacom</h1>
+  <p>Compre megabytes rápidos e seguros 📱</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>O que desejas comprar?</h2>
+    <button onclick="mostrar('megas')"> Megas</button><br><br>
+    <button onclick="mostrar('minutos')">📞 Minutos</button><br><br>
+    <button onclick="mostrar('diamante')">💎 Diamante</button>
+    <button onclick="mostrar('whatsap')" class="junior"> whatsap</button><br><br>
+  </div>
+
+  <div class="card" id="megas" style="display:none;">
+    <h2>Comprar Megas</h2>
+    <form>
+      <input type="text" placeholder="Número Vodacom" required>
+      <select>
+        <option>2MT-100MB</option>
+        <option>5MT-250MB</option>
+        <option>10MT-500MB</option>
+        <option>18MT-1GB</option>
+      </select>
+      <button>Pagar</button>
+    </form>
+  </div>
+
+  <div class="card" id="minutos" style="display:none;">
+    <h2>Comprar Minutos</h2>
+    <form>
+      <input type="text" placeholder="Número Vodacom" required>
+      <select>
+        <option>10 Min - 10MT</option>
+        <option>30 Min - 25MT</option>
+        <option>60 Min - 45MT</option>
+      </select>
+      <button>Pagar</button></
+    </form>
+  </div>
+
+  <div class="card" id="diamante" style="display:none;">
+    <h2>Comprar Diamante</h2>
+    <p>Pacotes especiais para clientes premium.</p>
+    <button>Contactar Suporte</button>
+  </div>
+</main>
+
+<script>
+function mostrar(id) {
+  document.getElementById('megas').style.display='none';
+  document.getElementById('minutos').style.display='none';
+  document.getElementById('diamante').style.display='none';
+  document.getElementById(id).style.display='block';
+}
+</script>
+
+<footer>
+  © 2025 MB Express Vodacom - Todos os direitos reservados
+</footer>
+
+</body>
+</html>
+
+</body>
+</html>

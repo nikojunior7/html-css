@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imagens dinamicas</title>
+</head>
+<body>
+<h1>imagens dinamicas</h1>  
+<p>tente abrir este site com diversos dispositivos ou aumente ou diminua o tamanho do seu navegador</p> 
+<picture>
+    <source media="(max-width:950px )" srcset="imagem/imagem-p.png" type="image/png">
+    
+    <source media="(max-width:1050px )" srcset="imagem/imagem-m.png" type="image/png">
+   <img src="imagem/imagem-g.png" alt="imagem flexivel">
+</picture>
+<h2>reproduzindo audio</h2> 
+<p>vamos aprender areproduzir audio em html 5</p>
+<!--MP3 WAV OGG---->
+<audio preload="none" controls autoplay>
+<source src="midias/happy-mistake.mp3" type="audio/mpeg">
+<source src="midias/happy-mistake.ogg" type="audio/ogg">
+<source src="midias/happy-mistake.wav" type="audio/wav">
+<p>infelizmente seu navegador nao consegue reproduzir audio. <a href="midias/happy-mistake.mp3" download="happy-mistake">clique aqui para baixar o audio mp3</a></p>
+</audio>
+</body>
+</html>

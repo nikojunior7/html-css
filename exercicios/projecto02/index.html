@@ -1,0 +1,425 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini E‑Commerce — Demo</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#93a3b8; --accent:#6ee7b7; --accent-2:#60a5fa; --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px; --shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --glass-border: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071022 0%, #081424 40%, #071a2a 100%); color:#e6eef6; -webkit-font-smoothing:antialiased;
+      padding:28px;
+    }/* App layout */
+.app{
+  max-width:1200px; margin:0 auto; display:grid; grid-template-columns: 1fr 340px; gap:20px; align-items:start;
+}
+
+header{grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:12px}
+h1{font-size:20px; margin:0}
+.sub{color:var(--muted); font-size:13px}
+
+/* Banner */
+.banner{
+  background: linear-gradient(135deg, rgba(96,165,250,0.08), rgba(110,231,183,0.06)); border-radius:var(--radius); padding:18px; display:flex; gap:18px; align-items:center;
+  box-shadow:var(--shadow); border:1px solid var(--glass-border);
+}
+.banner .preview{width:180px; height:120px; border-radius:10px; overflow:hidden; background:var(--glass); display:flex; align-items:center; justify-content:center;}
+.banner .preview img{width:100%; height:100%; object-fit:cover; display:block}
+.banner .info{flex:1}
+.banner .actions{display:flex; gap:8px; align-items:center}
+.btn{background:linear-gradient(180deg,var(--accent),#3bd59a); border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600; color:#022; box-shadow:0 6px 20px rgba(59,213,154,0.08);}
+.btn--secondary{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--accent);}
+
+/* Products grid */
+.products{margin-top:18px; display:grid; gap:16px; grid-template-columns: repeat(auto-fill,minmax(220px,1fr));}
+.card{background:linear-gradient(180deg,var(--card), #06101a); padding:12px; border-radius:12px; border:1px solid var(--glass-border); box-shadow:0 8px 30px rgba(2,10,28,0.55); display:flex; flex-direction:column; gap:10px}
+.thumbs{display:flex; gap:8px}
+.thumb{width:64px; height:64px; border-radius:8px; overflow:hidden; background:var(--glass-2); display:flex; align-items:center; justify-content:center; cursor:pointer; border:2px solid transparent}
+.thumb img{width:100%; height:100%; object-fit:cover}
+.thumb.active{outline:2px solid rgba(96,165,250,0.12); box-shadow:inset 0 0 0 2px rgba(96,165,250,0.06)}
+.card .title{font-weight:700}
+.card .price{color:var(--accent); font-weight:700}
+.card .meta{color:var(--muted); font-size:13px}
+.card .actions{display:flex; gap:8px; margin-top:auto}
+
+/* Cart sidebar */
+.cart-toggle{position:fixed; right:24px; top:24px; z-index:60}
+.cart{position:fixed; right:0; top:0; height:100%; width:360px; transform:translateX(110%); transition:transform .35s cubic-bezier(.2,.9,.25,1); background:linear-gradient(180deg,#06101a,#03101a); box-shadow:-30px 0 60px rgba(0,0,0,0.6); padding:22px; color:#dfeaf6; border-left:1px solid rgba(255,255,255,0.03); z-index:50}
+.cart.open{transform:translateX(0)}
+.cart h3{margin:0 0 12px 0}
+.cart .line{height:1px; background:rgba(255,255,255,0.03); margin:12px 0}
+.cart .item{display:flex; gap:12px; margin-bottom:12px; align-items:center}
+.cart .item img{width:56px; height:56px; border-radius:8px; object-fit:cover}
+.cart .item .name{font-weight:600}
+.cart .total{display:flex; justify-content:space-between; font-weight:800; margin-top:8px}
+
+/* Viewer fullscreen modal */
+.viewer{position:fixed; inset:0; background:linear-gradient(180deg, rgba(2,6,23,0.85), rgba(3,6,18,0.85)); display:none; align-items:center; justify-content:center; z-index:70}
+.viewer.open{display:flex}
+.viewer .inner{width:100%; height:100%; display:flex; align-items:center; justify-content:center;}
+.viewer .pane{width:100%; height:100%; display:flex; flex-direction:column;}
+.viewer .topbar{display:flex; justify-content:space-between; align-items:center; padding:16px}
+.viewer img{max-width:100%; max-height:100%; object-fit:contain}
+.close, .back{background:transparent; border:1px solid rgba(255,255,255,0.06); padding:10px 12px; border-radius:10px; color:var(--muted); cursor:pointer}
+
+/* small utilities */
+.file-input{display:none}
+.controls{display:flex; gap:8px}
+
+/* Responsive */
+@media (max-width:980px){
+  .app{grid-template-columns:1fr;}
+  .cart{width:92vw}
+}
+
+/* micro animations */
+.fade-in{animation:fadeIn .45s both}
+@keyframes fadeIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  </style>
+</head>
+<body>
+  <div class="app" role="application">
+    <header>
+      <div>
+        <h1>Mini E‑Commerce — Demo</h1>
+        <div class="sub">Página única — Faça upload de imagens locais, abra produto em tela cheia e use o carrinho lateral.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <label class="btn btn--secondary" for="bannerUpload">Carregar banner</label>
+        <input id="bannerUpload" class="file-input" type="file" accept="image/*" />
+        <button id="openCart" class="btn">Abrir carrinho (<span id="cartCount">0</span>)</button>
+      </div>
+    </header><!-- Left column: products -->
+<main>
+  <section class="banner">
+    <div class="preview" id="bannerPreview"><div style="padding:10px;text-align:center;color:var(--muted)">Nenhuma imagem<br> (use "Carregar banner")</div></div>
+    <div class="info">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:800">Banner dinâmico</div>
+          <div class="sub">Clique em "Carregar banner" para escolher uma imagem do seu computador.</div>
+        </div>
+        <div class="controls">
+          <button id="addDemo" class="btn btn--secondary">Adicionar produtos demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="products" id="products"></div>
+</main>
+
+<!-- Right column: quick cart preview + actions (desktop) -->
+<aside>
+  <div class="card" style="padding:18px;">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:800">Carrinho rápido</div>
+        <div class="sub">Itens adicionados na sessão</div>
+      </div>
+      <div>
+        <button id="openCartSide" class="btn">Ver</button>
+      </div>
+    </div>
+
+    <div id="miniCart" style="margin-top:12px"></div>
+
+    <div class="line"></div>
+    <div class="sub" style="font-size:13px">Dica: clique em uma miniatura do produto para ver em tela cheia. Use "Adicionar ao carrinho" para popular o carrinho lateral.</div>
+  </div>
+</aside>
+
+  </div> <!-- Cart Sidebar --> <div id="cartPanel" class="cart" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Seu Carrinho</h3>
+      <div style="display:flex;gap:8px">
+        <button id="closeCart" class="back">Fechar</button>
+      </div>
+    </div>
+    <div id="cartItems" style="margin-top:12px"></div>
+    <div class="line"></div>
+    <div class="total"><div>Total</div><div id="cartTotal">$0.00</div></div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button id="checkout" class="btn">Finalizar compra</button>
+      <button id="clearCart" class="btn btn--secondary">Limpar</button>
+    </div>
+  </div> <!-- Viewer Fullscreen --> <div id="viewer" class="viewer" role="dialog" aria-hidden="true">
+    <div class="inner">
+      <div class="pane">
+        <div class="topbar">
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="viewerBack" class="back">Voltar</button>
+            <div id="viewerTitle" style="font-weight:700"></div>
+          </div>
+          <div>
+            <button id="viewerClose" class="close">Fechar</button>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:12px">
+          <img id="viewerImage" src="" alt="Visualização de produto"/>
+        </div>
+      </div>
+    </div>
+  </div> <template id="productTemplate">
+    <div class="card fade-in">
+      <div class="thumbs"></div>
+      <div>
+        <div class="title"></div>
+        <div class="meta"></div>
+        <div class="price"></div>
+      </div>
+      <div class="actions">
+        <label class="btn btn--secondary" style="cursor:pointer"><input type="file" accept="image/*" multiple class="file-input"> Carregar imagens</label>
+        <button class="btn viewBtn">Ver</button>
+        <button class="btn addBtn">Adicionar ao carrinho</button>
+      </div>
+    </div>
+  </template> <script>
+    // App state
+    const state = {
+      products: [],
+      cart: [],
+      bannerSrc: null
+    }
+
+    // Helpers
+    const $ = (sel,root=document)=>root.querySelector(sel)
+    const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel))
+
+    // Price formatter
+    const fmt = v => '$' + Number(v).toFixed(2)
+
+    // Demo products (template) - these will be cloned and images added by user
+    const demoTemplates = [
+      {id:1,name:'Sapatilha Retro', price:54.99, desc:'Estilo casual, muito confortável.'},
+      {id:2,name:'Mochila Urbana', price:79.50, desc:'Resistente e leve, com vários bolsos.'},
+      {id:3,name:'Fone Bluetooth', price:39.90, desc:'Som claro e redução de ruído passiva.'}
+    ]
+
+    // Render functions
+    function renderProducts(){
+      const wrap = $('#products'); wrap.innerHTML=''
+      state.products.forEach(prod => {
+        const tpl = document.getElementById('productTemplate').content.cloneNode(true)
+        const card = tpl.querySelector('.card')
+        card.dataset.id = prod.id
+        tpl.querySelector('.title').textContent = prod.name
+        tpl.querySelector('.meta').textContent = prod.desc
+        tpl.querySelector('.price').textContent = fmt(prod.price)
+
+        const thumbs = tpl.querySelector('.thumbs')
+        function addThumb(src, idx){
+          const t = document.createElement('div'); t.className='thumb';
+          if(idx===0) t.classList.add('active')
+          const img = document.createElement('img'); img.src = src; img.alt = prod.name + ' imagem ' + (idx+1)
+          t.appendChild(img);
+          t.addEventListener('click',()=>{
+            $$('.thumb', card).forEach(x=>x.classList.remove('active'))
+            t.classList.add('active')
+            openViewer(prod, idx)
+          })
+          thumbs.appendChild(t)
+        }
+
+        // initialize thumbs
+        if(prod.images && prod.images.length){
+          prod.images.forEach((s,i)=>addThumb(s,i))
+        } else {
+          // placeholder image
+          addThumb(generatePlaceholder(prod.name))
+        }
+
+        // file input handler
+        const fileInput = tpl.querySelector('.file-input')
+        fileInput.addEventListener('change', e=>{
+          const files = Array.from(e.target.files).slice(0,4)
+          files.forEach(file=>{
+            const url = URL.createObjectURL(file)
+            prod.images = prod.images || []
+            prod.images.push(url)
+          })
+          renderProducts(); // re-render to show images
+        })
+
+        // view button
+        tpl.querySelector('.viewBtn').addEventListener('click',()=>{
+          // open viewer showing first image
+          openViewer(prod,0)
+        })
+
+        // add to cart
+        tpl.querySelector('.addBtn').addEventListener('click',()=>{
+          addToCart(prod.id)
+        })
+
+        wrap.appendChild(tpl)
+      })
+      updateMiniCart()
+    }
+
+    function generatePlaceholder(text){
+      // Small SVG data URI placeholder
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='#0b1220'/><text x='50%' y='50%' fill='#6b7280' font-size='28' font-family='sans-serif' text-anchor='middle'>${escapeHtml(text)}</text></svg>`
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg)
+    }
+    function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+    // Cart functions
+    function addToCart(productId){
+      const prod = state.products.find(p=>p.id===productId)
+      if(!prod) return
+      const existing = state.cart.find(i=>i.id===productId)
+      if(existing) existing.qty++
+      else state.cart.push({id:prod.id, name:prod.name, price:prod.price, image: (prod.images && prod.images[0]) || generatePlaceholder(prod.name), qty:1})
+      updateCartUI()
+    }
+    function removeFromCart(productId){
+      state.cart = state.cart.filter(i=>i.id!==productId)
+      updateCartUI()
+    }
+    function changeQty(productId, delta){
+      const item = state.cart.find(i=>i.id===productId)
+      if(!item) return
+      item.qty = Math.max(1, item.qty + delta)
+      updateCartUI()
+    }
+
+    function cartTotal(){
+      return state.cart.reduce((s,i)=>s + i.price*i.qty,0)
+    }
+
+    function updateCartUI(){
+      $('#cartCount').textContent = state.cart.reduce((s,i)=>s+i.qty,0)
+      updateMiniCart()
+      renderCartPanel()
+    }
+    function updateMiniCart(){
+      const wrap = $('#miniCart'); wrap.innerHTML=''
+      state.cart.slice(0,3).forEach(item=>{
+        const el = document.createElement('div'); el.style.display='flex'; el.style.gap='8px'; el.style.alignItems='center'; el.style.marginBottom='8px'
+        el.innerHTML = `<img src="${item.image}" style="width:48px;height:48px;border-radius:8px;object-fit:cover" /><div style="flex:1"><div style="font-weight:700">${item.name}</div><div style="color:var(--muted);font-size:13px">${item.qty} x ${fmt(item.price)}</div></div>`
+        wrap.appendChild(el)
+      })
+      if(state.cart.length===0) wrap.innerHTML = '<div class="sub">Carrinho vazio — adicione produtos.</div>'
+    }
+
+    function renderCartPanel(){
+      const wrap = $('#cartItems'); wrap.innerHTML=''
+      if(state.cart.length===0){ wrap.innerHTML = '<div class="sub">Seu carrinho está vazio.</div>'; $('#cartTotal').textContent = fmt(0); return }
+      state.cart.forEach(item=>{
+        const el = document.createElement('div'); el.className='item'
+        el.innerHTML = `<img src="${item.image}" alt="${item.name}"/><div style="flex:1"><div class="name">${item.name}</div><div class="sub">${item.qty} x ${fmt(item.price)}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn" data-action="inc" data-id="${item.id}">+</button><button class="btn btn--secondary" data-action="dec" data-id="${item.id}">-</button><button class="btn btn--secondary" data-action="rm" data-id="${item.id}">Remover</button></div>`
+        wrap.appendChild(el)
+      })
+      $('#cartTotal').textContent = fmt(cartTotal())
+
+      // attach listeners
+      $$('[data-action]', wrap).forEach(b=>{
+        b.addEventListener('click', e=>{
+          const id = Number(b.dataset.id)
+          if(b.dataset.action==='inc') changeQty(id, +1)
+          if(b.dataset.action==='dec') changeQty(id, -1)
+          if(b.dataset.action==='rm') removeFromCart(id)
+        })
+      })
+    }
+
+    // Viewer
+    function openViewer(prod, index=0){
+      const v = $('#viewer'); const img = $('#viewerImage'); const title = $('#viewerTitle')
+      const src = (prod.images && prod.images[index]) || generatePlaceholder(prod.name)
+      img.src = src; title.textContent = prod.name + (prod.images && prod.images.length>1 ? ` — ${index+1}/${prod.images.length}` : '')
+      v.classList.add('open'); v.setAttribute('aria-hidden','false')
+      // save current for back navigation
+      v.dataset.currentId = prod.id; v.dataset.currentIndex = index
+    }
+    function closeViewer(){ const v=$('#viewer'); v.classList.remove('open'); v.setAttribute('aria-hidden','true'); $('#viewerImage').src=''; }
+    function viewerBack(){
+      const v = $('#viewer'); const id = Number(v.dataset.currentId); let idx = Number(v.dataset.currentIndex)
+      const prod = state.products.find(p=>p.id===id); if(!prod) return
+      idx = (idx - 1 + (prod.images?prod.images.length:1)) % (prod.images?prod.images.length:1)
+      v.dataset.currentIndex = idx; $('#viewerImage').src = (prod.images && prod.images[idx]) || generatePlaceholder(prod.name)
+      $('#viewerTitle').textContent = prod.name + (prod.images ? ` — ${idx+1}/${prod.images.length}` : '')
+    }
+
+    // Small utilities & events
+    document.getElementById('bannerUpload').addEventListener('change', e=>{
+      const f = e.target.files && e.target.files[0]
+      if(!f) return
+      const url = URL.createObjectURL(f)
+      state.bannerSrc = url
+      $('#bannerPreview').innerHTML = ''
+      const i = document.createElement('img'); i.src = url; $('#bannerPreview').appendChild(i)
+    })
+
+    // Open/close cart
+    const cartPanel = $('#cartPanel')
+    $('#openCart').addEventListener('click', ()=>{ cartPanel.classList.add('open'); cartPanel.setAttribute('aria-hidden','false') })
+    $('#openCartSide').addEventListener('click', ()=>{ cartPanel.classList.add('open'); cartPanel.setAttribute('aria-hidden','false') })
+    $('#closeCart').addEventListener('click', ()=>{ cartPanel.classList.remove('open'); cartPanel.setAttribute('aria-hidden','true') })
+    // keyboard ESC to close viewer or cart
+    document.addEventListener('keydown', e=>{
+      if(e.key==='Escape'){
+        closeViewer(); cartPanel.classList.remove('open'); cartPanel.setAttribute('aria-hidden','true')
+      }
+    })
+
+    // viewer controls
+    $('#viewerClose').addEventListener('click', closeViewer)
+    $('#viewerBack').addEventListener('click', viewerBack)
+
+    // Add demo products
+    $('#addDemo').addEventListener('click', ()=>{
+      // clone demo templates to state.products with empty images array
+      demoTemplates.forEach(t=>{
+        // avoid duplicates
+        if(!state.products.find(p=>p.id===t.id)){
+          state.products.push({id:t.id, name:t.name, price:t.price, desc:t.desc, images:[]})
+        }
+      })
+      renderProducts()
+    })
+
+    // Checkout / clear
+    $('#checkout').addEventListener('click', ()=>{
+      if(state.cart.length===0){ alert('Seu carrinho está vazio.'); return }
+      alert('Simulação: checkout realizado. Obrigado!')
+      state.cart=[]; updateCartUI()
+      cartPanel.classList.remove('open')
+    })
+    $('#clearCart').addEventListener('click', ()=>{ state.cart=[]; updateCartUI() })
+
+    // initial render: create a couple of placeholder products
+    state.products.push({id:101,name:'Camisa Slim', price:29.90, desc:'Corte slim, tecido respirável.', images:[]})
+    state.products.push({id:102,name:'Relógio Minimal', price:119.00, desc:'Pulseira em aço, acabamento mate.', images:[]})
+    renderProducts()
+
+    // small UX: allow clicking thumbnail (outside product render) to open viewer
+    document.addEventListener('click', e=>{
+      const thumbs = e.target.closest('.thumb')
+      if(!thumbs) return
+      const card = thumbs.closest('.card')
+      if(!card) return
+      const prodId = Number(card.dataset.id)
+      const prod = state.products.find(p=>p.id===prodId)
+      if(!prod) return
+      // find index of clicked thumb
+      const idx = Array.from(card.querySelectorAll('.thumb')).indexOf(thumbs)
+      openViewer(prod, idx)
+    })
+
+    // Utility: prevent memory leaks for object URLs when images removed
+    // (in this simple demo we won't revoke URLs aggressively — in production you should revoke when no longer needed.)
+
+  </script></body>
+</html>

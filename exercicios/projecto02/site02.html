@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mini E-Commerce — Claro</title>
+<style>
+:root{
+  --bg:#ffffff; 
+  --card:#f8f9fb; 
+  --muted:#555; 
+  --accent:#007aff; 
+  --accent-2:#2dd4bf; 
+  --shadow:0 4px 20px rgba(0,0,0,0.1);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;}
+body{
+  background:#fff;
+  color:#111;
+  padding:20px;
+}
+/* layout */
+.app{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start;}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--muted);font-size:13px}
+
+/* banner */
+.banner{
+  background:#f3f4f6;
+  border-radius:var(--radius);
+  padding:0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  position:relative;
+  height:180px;
+}
+.banner .preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.banner .info{
+  position:absolute;
+  left:20px;
+  bottom:20px;
+  background:rgba(255,255,255,0.8);
+  padding:10px 14px;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* products */
+.products{margin-top:20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+.card{
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.title{font-weight:700}
+.price{color:var(--accent);font-weight:700}
+.old-price{text-decoration:line-through;color:#888;margin-right:6px}
+.meta{color:var(--muted);font-size:13px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumb{width:60px;height:60px;border-radius:8px;overflow:hidden;cursor:pointer;border:1px solid #ddd;}
+.thumb img{width:100%;height:100%;object-fit:cover}
+
+/* botões */
+.btn{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:8px 14px;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn--secondary{
+  background:#fff;
+  border:1px solid #ccc;
+  color:var(--accent);
+}
+
+/* botão flutuante */
+#addProductFloat{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:var(--accent);
+  color:#fff;
+  font-size:32px;
+  border:none;
+  box-shadow:0 4px 14px rgba(0,0,0,0.2);
+  cursor:pointer;
+  z-index:100;
+}
+
+/* cart sidebar */
+.cart{position:fixed;right:0;top:0;height:100%;width:340px;background:#f9fafb;box-shadow:-20px 0 40px rgba(0,0,0,0.1);padding:20px;transform:translateX(110%);transition:.3s}
+.cart.open{transform:translateX(0)}
+.cart h3{margin-top:0}
+.cart .item{display:flex;gap:10px;margin-bottom:12px;align-items:center}
+.cart .item img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.total{display:flex;justify-content:space-between;font-weight:700;margin-top:12px}
+.line{height:1px;background:#ddd;margin:10px 0}
+
+@media(max-width:900px){.app{grid-template-columns:1fr}.cart{width:90vw}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>Mini E-Commerce Claro</h1>
+      <div class="sub">Upload de imagens e configuração de produtos.</div>
+    </div>
+    <div>
+      <label class="btn btn--secondary" for="bannerUpload">Carregar banner</label>
+      <input id="bannerUpload" type="file" accept="image/*" style="display:none">
+      <button id="openCart" class="btn">Carrinho (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="preview" id="bannerPreview">
+      <img src="" alt="Banner" style="display:none">
+    </div>
+    <div class="info">
+      <strong>Banner dinâmico</strong><br>
+      <span class="sub">Carregue uma imagem para personalizar.</span>
+    </div>
+  </section>
+
+  <main>
+    <div class="products" id="products"></div>
+  </main>
+
+  <aside>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>Carrinho rápido</strong>
+          <div class="sub">Itens adicionados</div>
+        </div>
+        <button id="openCartSide" class="btn">Ver</button>
+      </div>
+      <div id="miniCart" style="margin-top:10px" class="sub">Carrinho vazio.</div>
+    </div>
+  </aside>
+</div>
+
+<!-- Cart -->
+<div id="cartPanel" class="cart">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3>Seu Carrinho</h3>
+    <button id="closeCart" class="btn--secondary btn">Fechar</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="line"></div>
+  <div class="total"><div>Total</div><div id="cartTotal">$0.00</div></div>
+</div>
+
+<!-- botão flutuante -->
+<button id="addProductFloat">+</button>
+
+<template id="productTemplate">
+  <div class="card">
+    <div class="thumbs"></div>
+    <div>
+      <div class="title"></div>
+      <div class="meta"></div>
+      <div><span class="old-price"></span><span class="price"></span></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn--secondary configBtn">Configurar</button>
+      <button class="btn addBtn">Adicionar</button>
+    </div>
+  </div>
+</template>
+
+<script>
+const state={products:[],cart:[],banner:null}
+const $=(s,r=document)=>r.querySelector(s)
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s))
+const fmt=v=>'$'+Number(v).toFixed(2)
+
+function renderProducts(){
+  const wrap=$('#products');wrap.innerHTML=''
+  state.products.forEach(p=>{
+    const t=$('#productTemplate').content.cloneNode(true)
+    const card=t.querySelector('.card')
+    card.dataset.id=p.id
+    t.querySelector('.title').textContent=p.name
+    t.querySelector('.meta').textContent=p.desc
+    t.querySelector('.price').textContent=fmt(p.price)
+    const old=t.querySelector('.old-price')
+    old.textContent=p.oldPrice?fmt(p.oldPrice):''
+    if(!p.oldPrice) old.style.display='none'
+    const thumbs=t.querySelector('.thumbs')
+    ;(p.images||[]).forEach(src=>{
+      const d=document.createElement('div')
+      d.className='thumb'
+      d.innerHTML=`<img src="${src}">`
+      thumbs.appendChild(d)
+    })
+    if(!p.images.length){
+      thumbs.innerHTML='<div class="sub">Sem imagens</div>'
+    }
+    t.querySelector('.addBtn').onclick=()=>addToCart(p)
+    t.querySelector('.configBtn').onclick=()=>configProduct(p)
+    wrap.appendChild(t)
+  })
+}
+
+function addToCart(p){
+  const item=state.cart.find(i=>i.id===p.id)
+  if(item)item.qty++
+  else state.cart.push({id:p.id,name:p.name,price:p.price,qty:1})
+  updateCart()
+}
+
+function updateCart(){
+  $('#cartCount').textContent=state.cart.reduce((s,i)=>s+i.qty,0)
+  const mini=$('#miniCart')
+  mini.innerHTML=''
+  state.cart.forEach(i=>{
+    const el=document.createElement('div')
+    el.textContent=`${i.name} — ${i.qty}x ${fmt(i.price)}`
+    mini.appendChild(el)
+  })
+  if(!state.cart.length) mini.textContent='Carrinho vazio.'
+  const panel=$('#cartItems');panel.innerHTML=''
+  state.cart.forEach(i=>{
+    const el=document.createElement('div')
+    el.className='item'
+    el.innerHTML=`<div>${i.name}</div><div>${i.qty}x ${fmt(i.price)}</div>`
+    panel.appendChild(el)
+  })
+  $('#cartTotal').textContent=fmt(state.cart.reduce((s,i)=>s+i.qty*i.price,0))
+}
+
+function configProduct(p){
+  const name=prompt('Nome do produto:',p.name||'')
+  const desc=prompt('Descrição:',p.desc||'')
+  const price=parseFloat(prompt('Preço atual:',p.price||0))||0
+  const oldPrice=parseFloat(prompt('Preço antigo (opcional):',p.oldPrice||''))||''
+  p.name=name;p.desc=desc;p.price=price;p.oldPrice=oldPrice
+  alert('Carregue até 4 imagens...')
+  const input=document.createElement('input')
+  input.type='file';input.multiple=true;input.accept='image/*'
+  input.onchange=e=>{
+    p.images=[]
+    Array.from(e.target.files).slice(0,4).forEach(f=>{
+      p.images.push(URL.createObjectURL(f))
+    })
+    renderProducts()
+  }
+  input.click()
+}
+
+$('#bannerUpload').onchange=e=>{
+  const f=e.target.files[0]
+  if(!f)return
+  const url=URL.createObjectURL(f)
+  const img=$('#bannerPreview img')
+  img.src=url
+  img.style.display='block'
+}
+$('#openCart,#openCartSide').forEach?$('#openCart').onclick=()=>$('#cartPanel').classList.add('open'):''
+$('#openCart').onclick=()=>$('#cartPanel').classList.add('open')
+$('#openCartSide').onclick=()=>$('#cartPanel').classList.add('open')
+$('#closeCart').onclick=()=>$('#cartPanel').classList.remove('open')
+
+$('#addProductFloat').onclick=()=>{
+  const id=Date.now()
+  state.products.push({id,name:'Novo Produto',desc:'Descrição...',price:0,oldPrice:'',images:[]})
+  renderProducts()
+}
+
+// inicial
+state.products.push({id:1,name:'Camisa Slim',desc:'Corte moderno.',price:29.9,oldPrice:49.9,images:[]})
+renderProducts()
+</script>
+</body>
+</html>

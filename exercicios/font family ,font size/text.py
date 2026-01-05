@@ -1,0 +1,1 @@
+numero(if numero<1 )print=0
