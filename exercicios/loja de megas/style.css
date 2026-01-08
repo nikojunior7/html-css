@@ -1,0 +1,53 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#cbc7c7;
+}
+nav{
+    background-color: red;
+   padding: 10px;
+    color:white;
+    display: flex;
+    justify-content: space-around;
+}
+section{
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+   
+    
+}
+.megas{
+    background-color: white;
+    box-shadow: 1px 1px 1px black;
+height: 10px;
+border-radius: 2px;
+ margin-left:  5px; 
+ margin-right: 5px;
+}
+.minutos{
+    background-color: white;
+    box-shadow: 1px 1px 1px black;
+height: 10px;
+border-radius: 2px;
+margin-left:  5px; 
+ margin-right: 5px;
+
+}
+.diamante{
+    background-color: white;
+    box-shadow: 1px 1px 1px black;
+height: 10px;
+border-radius: 2px;
+margin-left:  5px; 
+ margin-right: 5px;
+ padding: auto;
+}
+.principal{
+    font-size: 24px;
+    padding: 10px;
+    text-align: center;
+}
